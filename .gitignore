@@ -13,6 +13,7 @@ __pycache__/
 
 # Large compressed files
 *.tgz
+kafka_
 *.zip
 *.tar
 

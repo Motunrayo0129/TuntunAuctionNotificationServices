@@ -28,7 +28,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
+KAFKA_BOOTSTRAP_SERVERS = ['localhost:9092']
 # Application definition
 
 INSTALLED_APPS = [

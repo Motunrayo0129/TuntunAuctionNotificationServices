@@ -1,7 +1,11 @@
+import logging
 from django.core.mail import send_mail
 from django.utils import timezone
 
+logger = logging.getLogger(__name__)
+
 class NotificationService:
+
     def send_email(self, notification):
         try:
             send_mail(
@@ -14,17 +18,30 @@ class NotificationService:
             notification.status = 'SENT'
             notification.sent_at = timezone.now()
             notification.save()
+            logger.info(f"Email sent to {notification.recipients}")
 
         except Exception as e:
             notification.status = 'FAILED'
             notification.retry_count += 1
             notification.save()
-            print(f"Emailed failed: {e}")
+            logger.error(f"Email failed: {e}")
+
+    def send_sms(self, notification):
+        logger.info(f"SMS placeholder - would send to {notification.recipients}: {notification.message}")
+        notification.status = 'SENT'
+        notification.sent_at = timezone.now()
+        notification.save()
+
+    def send_push(self, notification):
+        logger.info(f"Push placeholder - would send to {notification.recipients}: {notification.message}")
+        notification.status = 'SENT'
+        notification.sent_at = timezone.now()
+        notification.save()
 
     def process_notification(self, notification):
         if notification.type == 'EMAIL':
             self.send_email(notification)
         elif notification.type == 'SMS':
-            pass
+            self.send_sms(notification)
         elif notification.type == 'PUSH':
-            pass
+            self.send_push(notification)
